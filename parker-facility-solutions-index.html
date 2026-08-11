@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Parker Facility Solutions provides project management, administrative support, facilities support coordination, business systems implementation, and workflow solutions."
+  />
+  <title>Parker Facility Solutions</title>
+
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-alt: #eef2f5;
+      --text: #17212b;
+      --muted: #5f6b76;
+      --line: #d8dee4;
+      --navy: #0d2438;
+      --navy-2: #173a55;
+      --accent: #c9943f;
+      --accent-soft: #f7eedf;
+      --success: #315d43;
+      --shadow: 0 14px 40px rgba(13, 36, 56, 0.08);
+      --radius: 18px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--navy);
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--navy);
+    }
+
+    .nav-cta {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff !important;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at top right, rgba(201, 148, 63, 0.14), transparent 28%),
+        linear-gradient(135deg, #0d2438 0%, #173a55 100%);
+      color: #fff;
+      padding: 92px 0 74px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 7px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e8edf1;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      font-size: clamp(2.5rem, 5vw, 4.65rem);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+      margin-bottom: 22px;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+      color: #d8e0e6;
+      font-size: 1.13rem;
+    }
+
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #14212a;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #fff;
+    }
+
+    .identity-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.14);
+    }
+
+    .identity-card h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #dce3e8;
+      margin-bottom: 18px;
+    }
+
+    .identity-row {
+      display: grid;
+      grid-template-columns: 135px 1fr;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .identity-row:last-child {
+      border-bottom: 0;
+    }
+
+    .identity-label {
+      color: #b9c5ce;
+      font-size: 0.9rem;
+    }
+
+    .identity-value {
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .status::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    section {
+      padding: 78px 0;
+    }
+
+    .section-alt {
+      background: var(--surface);
+    }
+
+    .section-kicker {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 900;
+      font-size: 0.76rem;
+      margin-bottom: 9px;
+    }
+
+    .section-title {
+      color: var(--navy);
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      margin-bottom: 16px;
+    }
+
+    .section-lead {
+      max-width: 780px;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .fact-panel {
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .fact-panel h3 {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+
+    .fact-list {
+      display: grid;
+      gap: 14px;
+      color: #d4dde4;
+    }
+
+    .fact-list div {
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .fact-list div::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .cards {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(13, 36, 56, 0.05);
+    }
+
+    .card-number {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      background: var(--accent-soft);
+      color: #7f5b1d;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 1.02rem;
+      line-height: 1.35;
+    }
+
+    .tools {
+      margin-top: 24px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tool {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 750;
+      color: var(--navy);
+    }
+
+    .table-wrap {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 17px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td:nth-child(2) {
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    tbody tr:hover {
+      background: #fafbfc;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 32px;
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-box h3 {
+      color: var(--navy);
+      margin-bottom: 18px;
+      font-size: 1.18rem;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      color: var(--muted);
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: 900;
+    }
+
+    .contact {
+      background: linear-gradient(135deg, #0d2438 0%, #173a55 100%);
+      color: #fff;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .contact .section-title {
+      color: #fff;
+    }
+
+    .contact .section-lead {
+      color: #d4dde4;
+    }
+
+    .contact-card {
+      background: #fff;
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .contact-card strong {
+      color: var(--navy);
+    }
+
+    footer {
+      background: #081927;
+      color: #aebbc5;
+      padding: 28px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-row {
+      display: flex;
+      gap: 20px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 64px;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .identity-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        min-width: 700px;
+      }
+
+      .brand-text {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark">PFS</span>
+        <span class="brand-text">Parker Facility Solutions</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#naics">NAICS</a>
+        <a href="#experience">Experience</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Project • Operations • Facility Support</span>
+          <h1>Structured support for projects, operations, and business systems.</h1>
+          <p class="hero-copy">
+            Parker Facility Solutions provides project management, administrative
+            support, facilities support coordination, business systems implementation,
+            and workflow solutions for organizations that need reliable structure,
+            documentation, and accountability.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#capabilities">View Capabilities</a>
+            <a class="btn btn-secondary" href="tel:+12242063770">Call (224) 206-3770</a>
+          </div>
+        </div>
+
+        <aside class="identity-card" aria-label="Business identity">
+          <h2>Business Identity</h2>
+
+          <div class="identity-row">
+            <span class="identity-label">Business Name</span>
+            <span class="identity-value">Parker Facility Solutions (DBA)</span>
+          </div>
+
+          <div class="identity-row">
+            <span class="identity-label">Legal Entity</span>
+            <span class="identity-value">Neat Necessary Cleaning LLC</span>
+          </div>
+
+          <div class="identity-row">
+            <span class="identity-label">Website</span>
+            <span class="identity-value">parkerfacilitysolutions.com</span>
+          </div>
+
+          <div class="identity-row">
+            <span class="identity-label">Business Status</span>
+            <span class="identity-value">Small Business</span>
+          </div>
+
+          <div class="identity-row">
+            <span class="identity-label">UEI</span>
+            <span class="identity-value">PC7PP1RURDB5</span>
+          </div>
+
+          <div class="identity-row">
+            <span class="identity-label">CAGE Code</span>
+            <span class="identity-value status">Pending</span>
+          </div>
+
+          <div class="identity-row">
+            <span class="identity-label">SAM.gov</span>
+            <span class="identity-value status">Registration Pending</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="section-alt">
+      <div class="container about-grid">
+        <div>
+          <div class="section-kicker">Who We Are</div>
+          <h2 class="section-title">Practical coordination backed by documented processes.</h2>
+          <p class="section-lead">
+            Parker Facility Solutions is a project management, administrative support,
+            and business systems company. We help organizations coordinate projects,
+            improve operations, implement business systems, and deploy practical
+            technology solutions.
+          </p>
+
+          <p class="section-lead" style="margin-top: 18px;">
+            Our approach combines structured project management, cloud software,
+            AI-enabled workflows, and documented processes to improve efficiency and
+            accountability.
+          </p>
+        </div>
+
+        <div class="fact-panel">
+          <h3>Our Operating Approach</h3>
+          <div class="fact-list">
+            <div>Clear project and task ownership</div>
+            <div>Documented workflows and SOPs</div>
+            <div>Cloud-based collaboration</div>
+            <div>Practical automation where it improves operations</div>
+            <div>Responsive communication and follow-through</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <div class="container">
+        <div class="section-kicker">Core Competencies</div>
+        <h2 class="section-title">Business and operational support capabilities.</h2>
+        <p class="section-lead">
+          Services are centered on coordination, administration, process improvement,
+          business systems, and facility support.
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-number">01</div>
+            <h3>Project Management & Project Coordination</h3>
+          </article>
+
+          <article class="card">
+            <div class="card-number">02</div>
+            <h3>Program Management Support</h3>
+          </article>
+
+          <article class="card">
+            <div class="card-number">03</div>
+            <h3>Administrative Support</h3>
+          </article>
+
+          <article class="card">
+            <div class="card-number">04</div>
+            <h3>Business Process Documentation & SOPs</h3>
+          </article>
+
+          <article class="card">
+            <div class="card-number">05</div>
+            <h3>Business Systems Implementation</h3>
+          </article>
+
+          <article class="card">
+            <div class="card-number">06</div>
+            <h3>AI Workflow Automation</h3>
+          </article>
+
+          <article class="card">
+            <div class="card-number">07</div>
+            <h3>SaaS Implementation Support</h3>
+          </article>
+
+          <article class="card">
+            <div class="card-number">08</div>
+            <h3>Document Workflow & Electronic Signature Solutions</h3>
+          </article>
+
+          <article class="card">
+            <div class="card-number">09</div>
+            <h3>Team Coordination</h3>
+          </article>
+
+          <article class="card">
+            <div class="card-number">10</div>
+            <h3>Hiring, Onboarding & Workforce Coordination</h3>
+          </article>
+
+          <article class="card">
+            <div class="card-number">11</div>
+            <h3>Schedule & Task Management</h3>
+          </article>
+
+          <article class="card">
+            <div class="card-number">12</div>
+            <h3>Facilities Support Coordination</h3>
+          </article>
+        </div>
+
+        <div class="tools" aria-label="Technology platforms">
+          <span class="tool">Jira</span>
+          <span class="tool">Microsoft 365</span>
+          <span class="tool">SharePoint</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="naics" class="section-alt">
+      <div class="container">
+        <div class="section-kicker">Services & NAICS</div>
+        <h2 class="section-title">Contracting categories.</h2>
+        <p class="section-lead">
+          The following NAICS codes reflect service areas Parker Facility Solutions
+          may pursue based on the requirements of an individual opportunity.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>NAICS</th>
+                <th>Typical Opportunities</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Project Management Support</td>
+                <td>541611</td>
+                <td>Project coordination and PMO support</td>
+              </tr>
+              <tr>
+                <td>Administrative Support</td>
+                <td>561110</td>
+                <td>Administrative and office support</td>
+              </tr>
+              <tr>
+                <td>Business Support Services</td>
+                <td>561499</td>
+                <td>General business support</td>
+              </tr>
+              <tr>
+                <td>Document Management</td>
+                <td>561410</td>
+                <td>Document preparation and management</td>
+              </tr>
+              <tr>
+                <td>Facilities Support Coordination</td>
+                <td>561210</td>
+                <td>Facilities support services</td>
+              </tr>
+              <tr>
+                <td>Janitorial Services</td>
+                <td>561720</td>
+                <td>Commercial janitorial services</td>
+              </tr>
+              <tr>
+                <td>Landscaping Services</td>
+                <td>561730</td>
+                <td>Grounds maintenance</td>
+              </tr>
+              <tr>
+                <td>Temporary Staffing Coordination</td>
+                <td>561320</td>
+                <td>Administrative staffing support</td>
+              </tr>
+              <tr>
+                <td>Office Support Services</td>
+                <td>561990</td>
+                <td>Miscellaneous office support</td>
+              </tr>
+              <tr>
+                <td>Business Process Improvement</td>
+                <td>541614</td>
+                <td>Operational process improvement</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-kicker">Qualifications</div>
+        <h2 class="section-title">Relevant experience and certifications.</h2>
+
+        <div class="two-col">
+          <div class="info-box">
+            <h3>Certifications</h3>
+            <ul class="check-list">
+              <li>Google Project Management Certificate — Google / Coursera</li>
+              <li>Intuit QuickBooks Online Level 1 ProAdvisor Certified</li>
+            </ul>
+          </div>
+
+          <div class="info-box">
+            <h3>Relevant Experience</h3>
+            <ul class="check-list">
+              <li>
+                Managed scheduling, hiring, onboarding, and day-to-day operations for
+                a growing service team of six.
+              </li>
+              <li>One year of team leadership and operational coordination.</li>
+              <li>Experience using Jira to organize projects, tasks, and workflows.</li>
+              <li>
+                Experience implementing business systems and workflow automation.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="info-box" style="margin-top: 22px;">
+          <h3>Differentiators</h3>
+          <ul class="check-list">
+            <li>Technology-first approach</li>
+            <li>Project management combined with business operations support</li>
+            <li>Cloud-based collaboration</li>
+            <li>AI-assisted workflow design</li>
+            <li>Experience coordinating teams and business operations</li>
+            <li>Responsive communication and documented processes</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container contact-grid">
+        <div>
+          <div class="section-kicker">Contact</div>
+          <h2 class="section-title">Discuss a project or contracting opportunity.</h2>
+          <p class="section-lead">
+            Parker Facility Solutions is available to review project management,
+            administrative, facilities support, and business operations requirements.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:+12242063770">Call Parker Facility Solutions</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <p><strong>Parker Facility Solutions</strong></p>
+          <p>DBA of Neat Necessary Cleaning LLC</p>
+          <p><strong>Phone:</strong> <a href="tel:+12242063770">(224) 206-3770</a></p>
+          <p>
+            <strong>Website:</strong>
+            <a href="https://parkerfacilitysolutions.com">parkerfacilitysolutions.com</a>
+          </p>
+          <p><strong>UEI:</strong> PC7PP1RURDB5</p>
+          <p><strong>CAGE:</strong> Pending</p>
+          <p><strong>SAM.gov:</strong> Registration Pending</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© 2026 Parker Facility Solutions. All rights reserved.</span>
+      <span>Neat Necessary Cleaning LLC · Small Business</span>
+    </div>
+  </footer>
+</body>
+</html>
